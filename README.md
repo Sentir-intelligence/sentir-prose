@@ -6,10 +6,10 @@ can't paraphrase.
 It's how Sentir hands a user story from the forward deployed engineer (FDE),
 who holds the client's business context, to the full-stack engineer, who
 builds it with coding agents. It's the same for every client. Each client's
-look lives in its own UI registry (fivic-ui for FIVIC); Prose is the
+look lives in its own UI registry; Prose is the
 behaviour layer that sits beside it.
 
-Like fivic-ui, it's a shadcn registry and the registry is just this public
+It's a shadcn registry and the registry is just this public
 GitHub repo: nothing to build, deploy or keep running. It holds process only:
 templates, scripts, hooks and skills. No client data, ever.
 
