@@ -58,8 +58,8 @@ flow from it, and checks it with tests the agent can't change.
 1. Handover: the engineer reads the specs and recordings and asks questions on
    the Jira card. A 30 minute meeting only for big features.
 2. `plan.md` in a pull request: data and APIs, the test list, tasks, scope.
-3. Journey tests first, one per EX-ID, written and reviewed by the engineer
-   before implementation. Then `.approved`, and the tests are locked.
+3. Journey tests first, one per EX-ID. Reviewing their own plan and tests
+   before implementation is the engineer's responsibility. Then `.approved`, and the tests are locked.
 4. Agents build each journey's flow from the generated `journeys.json`,
    one small pull request at a time (`prose-build` skill).
 5. Done when the locked tests pass on staging. The FDE clicks through when
@@ -170,7 +170,7 @@ Downstream, free text can't be totalled, sorted or validated.
 
 ## Status
 
-`v0.1.2`, draft. Run it on two or three stories, compare flow bugs reaching
+`v0.1.3`, draft. Run it on two or three stories, compare flow bugs reaching
 staging and pull request cycle time against the old way, and cut anything
 nobody reads or no test depends on.
 

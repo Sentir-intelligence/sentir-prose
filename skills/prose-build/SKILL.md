@@ -72,8 +72,9 @@ In `tests/journeys/<story>/`, following
 - Run them. They should fail for the right reason (the feature isn't there
   yet), not because the test is broken.
 
-Open the pull request with the tests, before any implementation. Once the
-engineer has reviewed them, they add an empty `.approved` file to the folder.
+Open the pull request with the tests, before any implementation. Reviewing
+the plan and the tests is the engineer's responsibility, and they do it
+before implementation starts. Once they've reviewed them, they add an empty `.approved` file to the folder.
 From then on a hook blocks you from editing those tests, and CI rejects
 changes without a reviewer's label. That's deliberate: the tests were checked
 by a person before the build, and the agent building the feature can't

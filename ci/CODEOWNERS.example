@@ -1,9 +1,11 @@
 # Prose: who sees what.
 # Copy these lines into .github/CODEOWNERS and swap in your handles.
 #
-# Locked journey tests route to the engineers: a change to one is a change to
-# what done means, so another engineer should look. If you turn on "Require
-# review from Code Owners", these become required reviews.
+# Locked journey tests route to the engineer(s) on the repo: a change to one
+# is a change to what done means. Reviewing it is the engineer's
+# responsibility. If you turn on "Require review from Code Owners", these
+# become required reviews; GitHub doesn't count authors approving their own
+# pull requests, so leave it off on a one-engineer repo and rely on the label.
 #
 # Specs notify the FDE so they see every behaviour change. The FDE is never a
 # gate: if you require code owner reviews, leave the FDE out of required
