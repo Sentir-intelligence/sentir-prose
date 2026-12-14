@@ -1,8 +1,8 @@
 # 0000. [Short noun phrase naming the decision]
 
 > Copy to `docs/adr/NNNN-short-name.md` with the next number. Write it in the
-> same pull request as the change it decides, so reviewers see both. Jacob
-> approves ADRs as code owner of `docs/adr/`.
+> same pull request as the change it decides, so reviewers see both. The ADR
+> owner (whoever signs off architecture) approves ADRs as code owner of `docs/adr/`.
 >
 > An ADR captures one significant, hard-to-reverse decision and why. Not every
 > decision needs one. Write one when a plan surfaces a choice with lasting

@@ -15,7 +15,7 @@ tell a rule from a taste.
 | Acceptance examples (EX-IDs) | `specs/<story>/acceptance.md` | FDE |
 | Generated flow data | `specs/<story>/journeys.json` | `journey-check --emit` only |
 | How it gets built | `specs/<story>/plan.md` | Engineer, in a pull request |
-| Lasting architectural decisions | `docs/adr/NNNN-name.md` | Engineer writes, Jacob approves |
+| Lasting architectural decisions | `docs/adr/NNNN-name.md` | Engineer writes, ADR owner approves |
 | Locked journey tests | `tests/journeys/<story>/` with `.approved` | Engineer writes and reviews |
 
 ## Rules

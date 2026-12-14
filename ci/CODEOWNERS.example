@@ -17,6 +17,6 @@
 /specs/**/fields.md       @fde-handle
 /specs/**/acceptance.md   @fde-handle
 
-# ADRs need Jacob's approval. With "Require review from Code Owners" on, this
+# ADRs need the ADR owner's approval (whoever signs off architecture). With "Require review from Code Owners" on, this
 # makes that sign-off something GitHub enforces.
-/docs/adr/                @gday-cobba
+/docs/adr/                @adr-owner-handle

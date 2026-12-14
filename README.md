@@ -131,7 +131,7 @@ the check rejects them blank, `?`, `TBD` or `open`. `always` and
 
 **The flow is generated, not written.** `journeys.json` comes from
 `journeys.md` and the app's flow module comes from `journeys.json`. One
-source, the same pattern as fivic-ui's tokens and `sync-globals.mjs`.
+source, the same pattern as a UI registry generating its CSS from its tokens.
 
 **Locked tests are locked from the agent, not from people.** A Claude Code
 hook blocks the agent's edit, CI rejects the change without a reviewer's
@@ -147,7 +147,7 @@ agents that way out cut test gaming sharply for some models; the locks cover
 the rest.
 
 **Decisions live next to the code they constrain.** ADRs go in
-`docs/adr/`, in the same pull request as the change, approved by Jacob as
+`docs/adr/`, in the same pull request as the change, approved by the ADR owner as
 code owner. Agents read them before architectural changes, so a deliberate
 choice doesn't get quietly "improved" away. Decisions about Sentir itself or
 shared across clients stay in the SDO Confluence space.

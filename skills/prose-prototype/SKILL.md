@@ -17,7 +17,7 @@ From `specs/<story>/` (or pasted by the FDE):
 - `journeys.md`: the step table for the happy path and every unhappy path
 - `fields.md`: every input and editable column, with type, unit, limits and what empty means
 - `acceptance.md`: the acceptance examples (Given / When / Then) with IDs
-- The client's theme: the CSS custom properties for light and dark from the client's `globals.css` (for FIVIC, from the fivic-ui registry)
+- The client's theme: the CSS custom properties for light and dark from the client's `globals.css` (from that client's UI registry)
 - Figma frame links or screenshots for layout
 
 If `journeys.md` or `fields.md` is missing, stop and ask for it. Don't build from Figma alone; boards don't carry guards.

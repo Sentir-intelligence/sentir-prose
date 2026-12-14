@@ -51,7 +51,7 @@ pull request:
   services to reuse.
 - **Architecture:** read `docs/adr/` first. If the plan needs a lasting
   architectural decision, draft an ADR from `docs/adr/0000-template.md` in
-  the same pull request. Jacob approves it as code owner before the work
+  the same pull request. The ADR owner approves it as code owner before the work
   that depends on it.
 
 The engineer reviews it and shares the test list with the FDE so they can see it. The FDE never blocks it.

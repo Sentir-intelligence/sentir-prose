@@ -192,7 +192,7 @@
       "name": "adr",
       "type": "registry:item",
       "title": "Architecture decision records",
-      "description": "docs/adr/0000-template.md: the ADR template (Nygard format plus a For agents section). ADRs live in the client repo next to the code they constrain, written in the same pull request as the change and approved by Jacob as code owner of docs/adr/. Agents read the folder before architectural changes. Decisions about Sentir itself or shared across clients stay in the SDO Confluence space.",
+      "description": "docs/adr/0000-template.md: the ADR template (Nygard format plus a For agents section). ADRs live in the client repo next to the code they constrain, written in the same pull request as the change and approved by the ADR owner as code owner of docs/adr/. Agents read the folder before architectural changes. Decisions about Sentir itself or shared across clients stay in the SDO Confluence space.",
       "files": [
         {
           "path": "templates/adr/0000-template.md",
