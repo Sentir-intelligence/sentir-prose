@@ -1,0 +1,11 @@
+# Prose: the FDE owns behaviour and approves locked tests.
+# Copy these lines into .github/CODEOWNERS, swap in the FDE's GitHub handle,
+# and turn on "Require review from Code Owners" for main.
+# This is the strongest gate: a label can be added by anyone with write
+# access, a code owner review can't be skipped.
+
+/specs/**/story.md        @fde-handle
+/specs/**/journeys.md     @fde-handle
+/specs/**/fields.md       @fde-handle
+/specs/**/acceptance.md   @fde-handle
+/tests/journeys/          @fde-handle

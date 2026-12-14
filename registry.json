@@ -1,0 +1,192 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "sentir-prose",
+  "homepage": "https://github.com/Sentir-intelligence/sentir-prose",
+  "items": [
+    {
+      "name": "rules",
+      "type": "registry:item",
+      "title": "Prose rules",
+      "description": "PROSE.md for the repo root: where behaviour lives (specs/ folders the FDE owns), and the rules agents follow when building it. Never paraphrase the specs, build each journey's flow from journeys.json in one module, stop when the specs are silent, never change a locked test, store clean primitives. Install into every client repo and point CLAUDE.md at it.",
+      "files": [
+        {
+          "path": "rules/PROSE.md",
+          "type": "registry:file",
+          "target": "~/PROSE.md"
+        }
+      ]
+    },
+    {
+      "name": "specs",
+      "type": "registry:item",
+      "title": "Story spec templates",
+      "description": "The FDE's handover templates in specs/_template/: story.md (user story, job, client quote), journeys.md (step tables with guards, Back and Never for the happy and unhappy paths), fields.md (type, unit, limits and what empty means for every input), acceptance.md (Given/When/Then examples with EX-IDs) and plan.md (the engineer's Build plan). Copy the folder to specs/ST-x.x-name/ per story.",
+      "files": [
+        {
+          "path": "templates/specs/_template/story.md",
+          "type": "registry:file",
+          "target": "~/specs/_template/story.md"
+        },
+        {
+          "path": "templates/specs/_template/journeys.md",
+          "type": "registry:file",
+          "target": "~/specs/_template/journeys.md"
+        },
+        {
+          "path": "templates/specs/_template/fields.md",
+          "type": "registry:file",
+          "target": "~/specs/_template/fields.md"
+        },
+        {
+          "path": "templates/specs/_template/acceptance.md",
+          "type": "registry:file",
+          "target": "~/specs/_template/acceptance.md"
+        },
+        {
+          "path": "templates/specs/_template/plan.md",
+          "type": "registry:file",
+          "target": "~/specs/_template/plan.md"
+        }
+      ]
+    },
+    {
+      "name": "example",
+      "type": "registry:item",
+      "title": "Worked example",
+      "description": "A filled-in story, ST-1.2 Generate a quote from floor plans, with its journeys, fields, acceptance examples, generated journeys.json and journey tests. Made-up data. Installs into specs/_example/ and tests/journeys/_example/, which the checks and Playwright skip.",
+      "files": [
+        {
+          "path": "examples/specs/ST-1.2-generate-quote/story.md",
+          "type": "registry:file",
+          "target": "~/specs/_example/ST-1.2-generate-quote/story.md"
+        },
+        {
+          "path": "examples/specs/ST-1.2-generate-quote/journeys.md",
+          "type": "registry:file",
+          "target": "~/specs/_example/ST-1.2-generate-quote/journeys.md"
+        },
+        {
+          "path": "examples/specs/ST-1.2-generate-quote/fields.md",
+          "type": "registry:file",
+          "target": "~/specs/_example/ST-1.2-generate-quote/fields.md"
+        },
+        {
+          "path": "examples/specs/ST-1.2-generate-quote/acceptance.md",
+          "type": "registry:file",
+          "target": "~/specs/_example/ST-1.2-generate-quote/acceptance.md"
+        },
+        {
+          "path": "examples/specs/ST-1.2-generate-quote/journeys.json",
+          "type": "registry:file",
+          "target": "~/specs/_example/ST-1.2-generate-quote/journeys.json"
+        },
+        {
+          "path": "examples/tests/journeys/ST-1.2-generate-quote/generate-quote.spec.ts",
+          "type": "registry:file",
+          "target": "~/tests/journeys/_example/ST-1.2-generate-quote/generate-quote.spec.ts"
+        }
+      ]
+    },
+    {
+      "name": "journey-check",
+      "type": "registry:item",
+      "title": "Journey and lock checks",
+      "description": "scripts/prose/journey-check.mjs fails on anything an agent would otherwise guess (an undecided guard, a Next that goes nowhere, a number field with no unit, an example pointing at a missing step), writes journeys.json for the flow module (--emit), checks it is current (--check) and that every example in a handed-over story has a journey test (--coverage). scripts/prose/lock-check.mjs fails a pull request that changes locked tests or FDE behaviour files without the FDE's label. Node only, no dependencies.",
+      "files": [
+        {
+          "path": "scripts/journey-check.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/prose/journey-check.mjs"
+        },
+        {
+          "path": "scripts/lock-check.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/prose/lock-check.mjs"
+        }
+      ]
+    },
+    {
+      "name": "journey-tests",
+      "type": "registry:item",
+      "title": "Journey test setup",
+      "description": "playwright.prose.config.ts: runs tests/journeys/ on desktop and phone against PROSE_BASE_URL (prototype, local, preview or staging), recording video and a trace of every journey, Australian locale and time zone. Tests find things by role and visible label so they mean the same on the prototype and the real app.",
+      "devDependencies": [
+        "@playwright/test"
+      ],
+      "files": [
+        {
+          "path": "templates/playwright.prose.config.ts",
+          "type": "registry:file",
+          "target": "~/playwright.prose.config.ts"
+        }
+      ]
+    },
+    {
+      "name": "guard",
+      "type": "registry:item",
+      "title": "Claude Code guard hook",
+      "description": "A PreToolUse hook that blocks agents editing locked journey tests (a tests/journeys/<story>/ folder with .approved), the generated journeys.json, and the FDE's behaviour files (allowed when PROSE_ROLE=fde). Merge prose-settings.example.json into .claude/settings.json; it isn't installed as settings.json so it can't overwrite yours.",
+      "files": [
+        {
+          "path": "hooks/prose-guard.mjs",
+          "type": "registry:file",
+          "target": "~/.claude/hooks/prose-guard.mjs"
+        },
+        {
+          "path": "hooks/settings.example.json",
+          "type": "registry:file",
+          "target": "~/.claude/prose-settings.example.json"
+        }
+      ]
+    },
+    {
+      "name": "ci",
+      "type": "registry:item",
+      "title": "CI workflow",
+      "description": "GitHub Actions on every pull request: specs complete and journeys.json current, locked tests and behaviour files unchanged without the FDE's label, journey tests passing with recordings uploaded. Plus a CODEOWNERS example so the FDE's review is required on specs/ and tests/journeys/. Make the three jobs required checks on main.",
+      "files": [
+        {
+          "path": "ci/prose.yml",
+          "type": "registry:file",
+          "target": "~/.github/workflows/prose.yml"
+        },
+        {
+          "path": "ci/CODEOWNERS.example",
+          "type": "registry:file",
+          "target": "~/.github/CODEOWNERS.prose.example"
+        }
+      ]
+    },
+    {
+      "name": "build-skill",
+      "type": "registry:item",
+      "title": "Engineer skill",
+      "description": "The prose-build skill for Claude Code: check the handover, write the Build plan, write journey tests first and get them approved and locked, build each journey's flow from journeys.json, escalate instead of changing a test. Installs into .claude/skills/ so every engineer's session in the repo has it.",
+      "files": [
+        {
+          "path": "skills/prose-build/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/prose-build/SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "fde-skills",
+      "type": "registry:item",
+      "title": "FDE skills",
+      "description": "prose-figma (journey boards, unhappy paths, step and fields tables, house rules and the finish check) and prose-prototype (a click-through built exactly from the step and fields tables). For an FDE working in Claude Code; FDEs working in the Claude app add them as skills from this repo.",
+      "files": [
+        {
+          "path": "skills/prose-figma/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/prose-figma/SKILL.md"
+        },
+        {
+          "path": "skills/prose-prototype/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.claude/skills/prose-prototype/SKILL.md"
+        }
+      ]
+    }
+  ]
+}

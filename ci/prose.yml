@@ -1,0 +1,73 @@
+# Prose checks for pull requests.
+#
+# 1. specs:    the FDE's behaviour files are complete and journeys.json is up to date,
+#              and every example in a handed-over story has a journey test.
+# 2. locks:    locked journey tests and FDE behaviour files only change with the
+#              FDE's label (prose:tests-approved / prose:specs-approved).
+# 3. journeys: the journey tests pass against a running app.
+#
+# Make all three required checks in the branch protection rules for main.
+
+name: Prose
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+jobs:
+  specs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Journey check
+        run: node scripts/prose/journey-check.mjs --check --coverage
+
+  locks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Locked tests and behaviour files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PROSE_TESTS_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'prose:tests-approved') }}
+          PROSE_SPECS_APPROVED: ${{ contains(github.event.pull_request.labels.*.name, 'prose:specs-approved') }}
+        run: node scripts/prose/lock-check.mjs
+
+  journeys:
+    needs: specs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+
+      # Point the tests at a running app. Either set PROSE_BASE_URL to your
+      # preview or staging URL (repository variable), or start the app here,
+      # for example:
+      #   - run: npm run build && (npm run start &) && npx wait-on http://localhost:3000
+      - name: Journey tests
+        env:
+          PROSE_BASE_URL: ${{ vars.PROSE_BASE_URL }}
+        run: npx playwright test -c playwright.prose.config.ts
+
+      - name: Recordings and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prose-journeys
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

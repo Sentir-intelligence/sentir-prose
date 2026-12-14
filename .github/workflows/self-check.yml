@@ -1,0 +1,19 @@
+# Checks this repo before a tag: the scripts run, the worked example passes,
+# and its journeys.json is current.
+name: Self check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check scripts/journey-check.mjs && node --check scripts/lock-check.mjs && node --check hooks/prose-guard.mjs
+      - run: node scripts/journey-check.mjs --specs examples/specs --check
+      - run: node -e "const r=require('./registry.json');const fs=require('fs');for(const i of r.items)for(const f of i.files)if(!fs.existsSync(f.path))throw new Error(i.name+': missing '+f.path)"
