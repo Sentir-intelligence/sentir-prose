@@ -29,7 +29,7 @@ Every field comes from `fields.md`, with the type, unit, limits and meaning of
 empty it gives. Store clean primitives: numbers as numbers, yes/no as
 booleans, dates as ISO strings, empty as `null`.
 
-## 3. Test list (FDE approves before implementation)
+## 3. Test list (reviewed before implementation)
 
 One locked journey test per acceptance example, named after its ID. Add
 technical cases the FDE can't see (timeouts, concurrency, permissions,
@@ -43,11 +43,12 @@ partial failure) with a `T-` ID.
 
 - [ ] Every example in `acceptance.md` has a test
 - [ ] Every guardrail (G-ID) in the Brief has a test
-- [ ] FDE approved this list (name, date):
+- [ ] Reviewed by an engineer (name, date):
+- [ ] Shared with the FDE (for visibility, not approval)
 
-Once approved, tests live in `tests/journeys/` and are locked. The
+Once reviewed, tests live in `tests/journeys/` and are locked. The
 implementing agent can't edit them. Changing one needs a separate pull request
-the FDE approves.
+a person reviews.
 
 ## 4. Tasks
 
@@ -67,27 +68,36 @@ locked tests, failing.
 - **Do not touch:** (also enforced by deny rules or hooks, not just listed here)
 - **Reuse:** components from the client UI registry, existing services
 
-## 6. Rollout and rollback
+## 6. Architecture
+
+Accepted ADRs this work relies on (`docs/adr/`), and any new ADR this plan
+needs, drafted in this pull request. Most plans need none.
+
+- Relies on:
+- New ADR:
+
+## 7. Rollout and rollback
 
 - **Feature flag:** yes / no, name
 - **Migration:** what runs, and whether it can be reversed
 - **How to revert:** required if any data changes
 
-## 7. Risks
+## 8. Risks
 
 | Risk | Mitigation |
 |---|---|
 | | |
 
-## 8. Open questions
+## 9. Open questions
 
-Anything about behaviour goes back to the FDE; don't decide it here.
+Ask the FDE about behaviour. If they can't answer in time, the engineer
+decides, records it in the decision log below, and tells them.
 
 | Question | Status (Open / Decided) | Decision | Owner |
 |---|---|---|---|
 | | Open | | |
 
-## 9. Decision log
+## 10. Decision log
 
 Add a line whenever something changes during the build, so the next person (or
 agent) knows why.

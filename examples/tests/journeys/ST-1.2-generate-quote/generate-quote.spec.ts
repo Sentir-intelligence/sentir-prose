@@ -7,9 +7,9 @@ import { test, expect } from "@playwright/test"
 //   journey-check --coverage matches tests to examples by that ID.
 // - Find things by role and visible label, as the user sees them.
 // - Assert what the example's Then says, nothing more and nothing less.
-// - Once the FDE approves the list, add an empty .approved file to this
-//   folder. The tests are then locked: the implementing agent can't change
-//   them, and CI needs the FDE's label to accept a change.
+// - Once an engineer has reviewed the tests, add an empty .approved file to
+//   this folder. The tests are then locked: the implementing agent can't
+//   change them, and CI needs a reviewer's label to accept a change.
 //
 // This example shows four of the story's nine examples. A real story has
 // one test for every EX-ID, or journey-check --coverage fails.

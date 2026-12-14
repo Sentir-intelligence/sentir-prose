@@ -103,7 +103,7 @@ Walk every acceptance example in the prototype. If you can run a browser (Claude
 |---|---|---|---|
 | EX-014 | U1 Supplier price missing | Upload, Continue, Generate | Pass: total marked incomplete, Send disabled |
 
-If an example fails, fix the prototype. If the example and the step table disagree, **don't change either**. Report the conflict and let the FDE decide.
+If an example fails, fix the prototype. If the example and the step table disagree, **don't change either**. Report the conflict and let the FDE decide. (You're working for the FDE here; they own the tables.)
 
 Building often shows that the flow itself is wrong. When it does, propose the change to `journeys.md` (row, old, new, why) for the FDE to approve, then update the prototype. Never change the tables quietly to fit the prototype.
 

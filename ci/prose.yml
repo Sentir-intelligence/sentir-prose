@@ -3,7 +3,7 @@
 # 1. specs:    the FDE's behaviour files are complete and journeys.json is up to date,
 #              and every example in a handed-over story has a journey test.
 # 2. locks:    locked journey tests and FDE behaviour files only change with the
-#              FDE's label (prose:tests-approved / prose:specs-approved).
+#              a reviewer's label (prose:tests-approved / prose:specs-approved).
 # 3. journeys: the journey tests pass against a running app.
 #
 # Make all three required checks in the branch protection rules for main.

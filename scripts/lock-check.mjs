@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 // Prose lock check, for CI on pull requests.
 //
-// Once the FDE approves a story's test list, the engineer adds an empty
-// `.approved` file to that story's test folder (tests/journeys/ST-x.x-.../).
-// From then on the tests in that folder are locked: this check fails any pull
-// request that changes them, or removes the `.approved` file, unless the pull
-// request carries the `prose:tests-approved` label, which the FDE adds after
-// reviewing the change.
+// Once an engineer has written and reviewed a story's journey tests, they add
+// an empty `.approved` file to that story's test folder
+// (tests/journeys/ST-x.x-.../). From then on the tests in that folder are
+// locked: this check fails any pull request that changes them, or removes the
+// `.approved` file, unless the pull request carries the `prose:tests-approved`
+// label, which a reviewing engineer adds. Agents never add labels.
 //
-// It also fails changes to the FDE's behaviour files (story.md, journeys.md,
+// It also fails changes to the behaviour files (story.md, journeys.md,
 // fields.md, acceptance.md) unless the pull request carries the
-// `prose:specs-approved` label.
+// `prose:specs-approved` label, so behaviour changes are always a deliberate,
+// reviewed decision. CODEOWNERS can notify the FDE without blocking.
 //
 // Why: agents asked to make tests pass will, a good share of the time, edit the
 // tests instead. A rule in a prompt is a guideline. This is a check.
@@ -58,16 +59,16 @@ for (const f of changed) {
     if (parts.length < 2) continue // a file directly in tests/journeys, e.g. shared helpers
     const storyDir = `${TESTS}/${parts[0]}`
     if (existsAtBase(`${storyDir}/.approved`) && !testsApproved)
-      problems.push(`${f} is a locked journey test (${storyDir}/.approved). Changing it needs the prose:tests-approved label from the FDE.`)
+      problems.push(`${f} is a locked journey test (${storyDir}/.approved). Changing it needs the prose:tests-approved label from a reviewer.`)
   }
   if (f.startsWith(`${SPECS}/`) && /\/(story|journeys|fields|acceptance)\.md$/.test(f) && !specsApproved)
-    problems.push(`${f} is an FDE behaviour file. Changing it needs the prose:specs-approved label from the FDE.`)
+    problems.push(`${f} is a behaviour file. Changing it needs the prose:specs-approved label from a reviewer.`)
 }
 
 if (problems.length) {
   for (const p of problems) console.error(`error    ${p}`)
   console.error(`\nProse lock check failed: ${problems.length} protected file${problems.length === 1 ? "" : "s"} changed without approval.`)
-  console.error("If a test or spec is wrong, raise it with the FDE rather than changing it to fit the code.")
+  console.error("If a test or spec is wrong, change it in its own reviewed pull request, never to fit the code.")
   process.exit(1)
 }
 console.log(`Prose lock check passed: ${changed.length} changed file${changed.length === 1 ? "" : "s"}, no locked tests or behaviour files changed without approval.`)

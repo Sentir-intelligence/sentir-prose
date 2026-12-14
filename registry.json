@@ -91,7 +91,7 @@
       "name": "journey-check",
       "type": "registry:item",
       "title": "Journey and lock checks",
-      "description": "scripts/prose/journey-check.mjs fails on anything an agent would otherwise guess (an undecided guard, a Next that goes nowhere, a number field with no unit, an example pointing at a missing step), writes journeys.json for the flow module (--emit), checks it is current (--check) and that every example in a handed-over story has a journey test (--coverage). scripts/prose/lock-check.mjs fails a pull request that changes locked tests or FDE behaviour files without the FDE's label. Node only, no dependencies.",
+      "description": "scripts/prose/journey-check.mjs fails on anything an agent would otherwise guess (an undecided guard, a Next that goes nowhere, a number field with no unit, an example pointing at a missing step), writes journeys.json for the flow module (--emit), checks it is current (--check) and that every example in a handed-over story has a journey test (--coverage). scripts/prose/lock-check.mjs fails a pull request that changes locked tests or FDE behaviour files without a reviewer's label. Node only, no dependencies.",
       "files": [
         {
           "path": "scripts/journey-check.mjs",
@@ -143,7 +143,7 @@
       "name": "ci",
       "type": "registry:item",
       "title": "CI workflow",
-      "description": "GitHub Actions on every pull request: specs complete and journeys.json current, locked tests and behaviour files unchanged without the FDE's label, journey tests passing with recordings uploaded. Plus a CODEOWNERS example so the FDE's review is required on specs/ and tests/journeys/. Make the three jobs required checks on main.",
+      "description": "GitHub Actions on every pull request: specs complete and journeys.json current, locked tests and behaviour files unchanged without a reviewer's label, journey tests passing with recordings uploaded. Plus a CODEOWNERS example that routes locked tests to engineers and notifies the FDE of spec changes without blocking. Make the three jobs required checks on main.",
       "files": [
         {
           "path": "ci/prose.yml",
@@ -185,6 +185,19 @@
           "path": "skills/prose-prototype/SKILL.md",
           "type": "registry:file",
           "target": "~/.claude/skills/prose-prototype/SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "adr",
+      "type": "registry:item",
+      "title": "Architecture decision records",
+      "description": "docs/adr/0000-template.md: the ADR template (Nygard format plus a For agents section). ADRs live in the client repo next to the code they constrain, written in the same pull request as the change and approved by Jacob as code owner of docs/adr/. Agents read the folder before architectural changes. Decisions about Sentir itself or shared across clients stay in the SDO Confluence space.",
+      "files": [
+        {
+          "path": "templates/adr/0000-template.md",
+          "type": "registry:file",
+          "target": "~/docs/adr/0000-template.md"
         }
       ]
     }

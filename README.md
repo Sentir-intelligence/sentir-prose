@@ -53,15 +53,23 @@ flow from it, and checks it with tests the agent can't change.
    skill), checked against every example.
 5. Finished in full: desktop and phone, light and dark.
 
-**Full-stack engineer: owns how it's built and enforced**
+**Full-stack engineer: owns how it's built, tested and enforced**
 
-1. A 30 minute handover: recordings, tables, questions.
+1. Handover: the engineer reads the specs and recordings and asks questions on
+   the Jira card. A 30 minute meeting only for big features.
 2. `plan.md` in a pull request: data and APIs, the test list, tasks, scope.
-3. Journey tests first, one per EX-ID. The FDE approves the list, the
-   engineer adds `.approved`, and the tests are locked.
+3. Journey tests first, one per EX-ID, written and reviewed by the engineer
+   before implementation. Then `.approved`, and the tests are locked.
 4. Agents build each journey's flow from the generated `journeys.json`,
    one small pull request at a time (`prose-build` skill).
-5. Done when the locked tests pass on staging and the FDE has clicked through.
+5. Done when the locked tests pass on staging. The FDE clicks through when
+   they can; anything they find becomes a new example or a bug, and never
+   holds up a release.
+
+The FDE is never a gate. They own what correct looks like and stay informed;
+the engineer owns progress. When a spec is unclear and the FDE can't answer in
+time, the engineer decides, records it in the plan's decision log, and tells
+them.
 
 The tests are the contract. "Back keeps the uploaded files" is an assertion,
 not a sentence, so no one can paraphrase it away.
@@ -80,6 +88,7 @@ npx shadcn add Sentir-intelligence/sentir-prose/guard           # Claude Code ho
 npx shadcn add Sentir-intelligence/sentir-prose/ci              # GitHub Actions
 npx shadcn add Sentir-intelligence/sentir-prose/build-skill     # prose-build for engineers
 npx shadcn add Sentir-intelligence/sentir-prose/fde-skills      # prose-figma, prose-prototype
+npx shadcn add Sentir-intelligence/sentir-prose/adr             # docs/adr/ with the ADR template
 ```
 
 Pin to a tag so a change here can't break a sprint:
@@ -97,12 +106,12 @@ Then, by hand:
    `.claude/settings.json`. In the FDE's own sessions, set `PROSE_ROLE=fde`
    (in `.claude/settings.local.json` under `env`) so they can edit specs.
 3. **CI:** make the `specs`, `locks` and `journeys` jobs required checks on
-   main, create the labels `prose:tests-approved` and `prose:specs-approved`,
-   and set `PROSE_BASE_URL` to your preview or staging URL.
+   main, create the labels `prose:tests-approved` and `prose:specs-approved`
+   (added by the reviewing engineer, never by an agent), and set
+   `PROSE_BASE_URL` to your preview or staging URL.
 4. **CODEOWNERS:** copy `.github/CODEOWNERS.prose.example` into
-   `.github/CODEOWNERS` with the FDE's handle and turn on code owner reviews.
-   A label can be added by anyone with write access; a required review can't
-   be skipped.
+   `.github/CODEOWNERS`. Locked tests route to the engineers for review; specs
+   notify the FDE so they see behaviour changes, without blocking anything.
 
 ## Day to day
 
@@ -111,7 +120,7 @@ cp -r specs/_template specs/ST-1.3-short-name           # FDE, new story
 node scripts/prose/journey-check.mjs --emit              # after any spec change
 node scripts/prose/journey-check.mjs --check --coverage  # what CI runs
 npx playwright test -c playwright.prose.config.ts        # journey tests
-touch tests/journeys/ST-1.3-short-name/.approved         # engineer, once the FDE approves the test list
+touch tests/journeys/ST-1.3-short-name/.approved         # engineer, once the test list is reviewed
 ```
 
 ## The rules that matter most
@@ -124,15 +133,24 @@ the check rejects them blank, `?`, `TBD` or `open`. `always` and
 `journeys.md` and the app's flow module comes from `journeys.json`. One
 source, the same pattern as fivic-ui's tokens and `sync-globals.mjs`.
 
-**Locked tests are enforced three times.** A Claude Code hook blocks the edit,
-CI rejects the change without the FDE's label, and CODEOWNERS requires the
-FDE's review. A rule in a prompt is a guideline; these are checks.
+**Locked tests are locked from the agent, not from people.** A Claude Code
+hook blocks the agent's edit, CI rejects the change without a reviewer's
+label, and CODEOWNERS routes it to the engineers. The tests are owned by a
+person who wrote and reviewed them before implementation; what matters is
+that the agent building the feature can't move the goalposts. A rule in a
+prompt is a guideline; these are checks.
 
 **Agents escalate instead of working around.** The hook's message and the
 skill both tell the agent what to do when a test looks wrong: quote it, say
 what the app does, propose a change, stop. In published testing, giving
 agents that way out cut test gaming sharply for some models; the locks cover
 the rest.
+
+**Decisions live next to the code they constrain.** ADRs go in
+`docs/adr/`, in the same pull request as the change, approved by Jacob as
+code owner. Agents read them before architectural changes, so a deliberate
+choice doesn't get quietly "improved" away. Decisions about Sentir itself or
+shared across clients stay in the SDO Confluence space.
 
 **One field, one kind of value.** A number and its unit never share a box.
 Downstream, free text can't be totalled, sorted or validated.
@@ -152,7 +170,7 @@ Downstream, free text can't be totalled, sorted or validated.
 
 ## Status
 
-`v0.1.0`, draft. Run it on two or three stories, compare flow bugs reaching
+`v0.1.2`, draft. Run it on two or three stories, compare flow bugs reaching
 staging and pull request cycle time against the old way, and cut anything
 nobody reads or no test depends on.
 

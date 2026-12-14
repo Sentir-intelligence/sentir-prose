@@ -1,11 +1,20 @@
-# Prose: the FDE owns behaviour and approves locked tests.
-# Copy these lines into .github/CODEOWNERS, swap in the FDE's GitHub handle,
-# and turn on "Require review from Code Owners" for main.
-# This is the strongest gate: a label can be added by anyone with write
-# access, a code owner review can't be skipped.
+# Prose: who sees what.
+# Copy these lines into .github/CODEOWNERS and swap in your handles.
+#
+# Locked journey tests route to the engineers: a change to one is a change to
+# what done means, so another engineer should look. If you turn on "Require
+# review from Code Owners", these become required reviews.
+#
+# Specs notify the FDE so they see every behaviour change. The FDE is never a
+# gate: if you require code owner reviews, leave the FDE out of required
+# reviewers (for example by using a team the FDE watches, not a required one).
 
+/tests/journeys/          @Sentir-intelligence/engineers
 /specs/**/story.md        @fde-handle
 /specs/**/journeys.md     @fde-handle
 /specs/**/fields.md       @fde-handle
 /specs/**/acceptance.md   @fde-handle
-/tests/journeys/          @fde-handle
+
+# ADRs need Jacob's approval. With "Require review from Code Owners" on, this
+# makes that sign-off something GitHub enforces.
+/docs/adr/                @gday-cobba

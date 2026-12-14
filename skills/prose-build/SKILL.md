@@ -34,7 +34,7 @@ engineer:
 - Conflicts between Figma, the prototype and the specs. The specs win on
   behaviour; report the conflict either way
 
-Questions about behaviour go to the FDE. Don't decide them.
+Questions about behaviour go to the engineer, who asks the FDE or decides. Don't decide them yourself.
 
 ## 2. Write the Build plan
 
@@ -49,8 +49,12 @@ pull request:
   pass.
 - **Agent scope:** paths in scope, paths not to touch, components and
   services to reuse.
+- **Architecture:** read `docs/adr/` first. If the plan needs a lasting
+  architectural decision, draft an ADR from `docs/adr/0000-template.md` in
+  the same pull request. Jacob approves it as code owner before the work
+  that depends on it.
 
-The engineer reviews it; the FDE approves the test list.
+The engineer reviews it and shares the test list with the FDE so they can see it. The FDE never blocks it.
 
 ## 3. Write the journey tests (task 1)
 
@@ -68,10 +72,12 @@ In `tests/journeys/<story>/`, following
 - Run them. They should fail for the right reason (the feature isn't there
   yet), not because the test is broken.
 
-Open the pull request with the test list. Once the FDE approves it, the
-engineer adds an empty `.approved` file to the folder. From then on a hook
-blocks you from editing those tests, and CI rejects changes without the FDE's
-label. That's deliberate.
+Open the pull request with the tests, before any implementation. Once the
+engineer has reviewed them, they add an empty `.approved` file to the folder.
+From then on a hook blocks you from editing those tests, and CI rejects
+changes without a reviewer's label. That's deliberate: the tests were checked
+by a person before the build, and the agent building the feature can't
+change what done means.
 
 ```bash
 node scripts/prose/journey-check.mjs --coverage   # every EX-ID has a test
@@ -104,8 +110,10 @@ Stop and tell the engineer:
 3. What the app does, and why you think the spec might be wrong
 4. What you'd change
 
-The engineer takes it to the FDE. Changing a locked test or a spec needs a
-separate pull request with the FDE's approval.
+The engineer decides: they may check with the FDE, or make the call and
+record it in the plan's decision log. Changing a locked test or a spec is
+always a separate pull request a person reviews, never a change you make
+yourself.
 
 ## 6. Finish each pull request
 
@@ -121,5 +129,5 @@ separate pull request with the FDE's approval.
 
 - Every EX-ID has a passing locked journey test, on desktop and phone
 - The tests pass on staging
-- The FDE has clicked through staging
+- The FDE has been told it's on staging (their click-through feedback becomes new examples or bugs; it doesn't block release)
 - `plan.md` decision log is up to date

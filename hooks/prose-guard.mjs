@@ -73,7 +73,7 @@ function checkPath(p) {
   if (!p) return
   const r = rel(p)
   const dir = lockedTest(r)
-  if (dir) block(`${r} is a locked journey test (${dir}/.approved). Only a pull request the FDE approves can change it.`)
+  if (dir) block(`${r} is a locked journey test (${dir}/.approved). Only a separate pull request a person reviews can change it.`)
   const spec = protectedSpec(r)
   if (spec === "generated") block(`${r} is generated. Edit journeys.md, fields.md or acceptance.md and run journey-check --emit instead.`)
   if (spec === "fde") block(`${r} is an FDE behaviour file. Engineers' agents read it but don't change it.`)

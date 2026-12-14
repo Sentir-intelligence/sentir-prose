@@ -4,7 +4,7 @@
 > written as examples: one behaviour each, pass or fail, in the words and
 > button labels the user sees. The engineer turns each row into a locked
 > journey test with the ID at the start of its name (`EX-004 back keeps
-> files`), and the FDE approves that list before implementation starts.
+> files`), reviewed before implementation starts.
 >
 > - **ID:** `EX-` and three digits, unique across the whole repo. Never reuse
 >   an ID, even after a row is removed.
